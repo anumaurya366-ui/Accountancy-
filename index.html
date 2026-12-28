@@ -1,0 +1,1732 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12 Accountancy Daily Test</title>
+  <style>
+    /* =========================================
+       RESET & DESIGN TOKENS
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* =========================================
+       LAYOUT & CONTAINER
+       ========================================= */
+    .topbar {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.3;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* =========================================
+       CARDS & TYPOGRAPHY
+       ========================================= */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+      color: #ffffff;
+      border: none;
+      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .hero-card p {
+      font-size: 14px;
+      color: #dbeafe;
+      margin-bottom: 20px;
+      max-width: 580px;
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       STATS GRID
+       ========================================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* =========================================
+       MISTAKES BANNER
+       ========================================= */
+    .mistakes-banner {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--danger-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mistakes-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .mistakes-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mistakes-title-row h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .mistakes-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* =========================================
+       TOPICS GRID
+       ========================================= */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .topic-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topic-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .topic-card:active {
+      transform: translateY(0);
+    }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      margin-bottom: 10px;
+    }
+
+    .topic-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .topic-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .topic-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================
+       BUTTONS & BADGES
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-white {
+      background-color: #ffffff;
+      color: #1e40af;
+    }
+
+    .btn-white:hover:not(:disabled) {
+      background-color: #eff6ff;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background-color: #b91c1c;
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background-color: #047857;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .badge-danger {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .badge-success {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .badge-primary {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-warning {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    /* =========================================
+       QUIZ VIEW
+       ========================================= */
+    .quiz-header {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .quiz-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.low {
+      background-color: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .case-study-box {
+      background-color: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #78350f;
+      line-height: 1.65;
+    }
+
+    .case-study-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #92400e;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .question-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.65;
+      margin-bottom: 22px;
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      min-height: 54px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-main);
+      line-height: 1.55;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .option-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .option-btn.selected {
+      background-color: var(--primary-soft);
+      border-color: var(--primary);
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .option-letter {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quiz-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================
+       RESULTS & WORKING NOTES VIEW
+       ========================================= */
+    .result-hero {
+      text-align: center;
+      padding: 28px 24px;
+    }
+
+    .result-score-circle {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background-color: var(--primary-soft);
+      border: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-score-circle .big {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .result-score-circle .small {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .result-hero h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .result-hero p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .result-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto 22px;
+    }
+
+    .result-mini-stat {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+    }
+
+    .result-mini-stat .label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .result-mini-stat .val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .review-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-card.is-correct {
+      border-left: 5px solid var(--success);
+    }
+
+    .review-card.is-wrong {
+      border-left: 5px solid var(--danger);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-q-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .answer-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .answer-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+    }
+
+    .answer-box.correct {
+      background-color: var(--success-soft);
+      border-color: var(--success-border);
+      color: #065f46;
+    }
+
+    .answer-box.wrong {
+      background-color: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: #991b1b;
+    }
+
+    .answer-box .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .working-note-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .working-note-box strong {
+      display: block;
+      color: var(--primary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    /* =========================================
+       MODAL DIALOG (NO alert/confirm)
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-box h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* =========================================
+       RESPONSIVE BREAKPOINTS
+       ========================================= */
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 14px;
+      }
+
+      .card, .hero-card {
+        padding: 18px 16px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: 20px;
+      }
+
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .answer-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .result-stats-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .quiz-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .quiz-nav-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+
+      .quiz-nav .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <h1>Accountancy Daily Test</h1>
+          <p>Class 12 CBSE &amp; CUET Practice</p>
+        </div>
+      </div>
+      <button id="btn-home-top" class="btn btn-secondary btn-sm" type="button" onclick="app.confirmGoHome()" style="display: none;">
+        Dashboard
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =====================================
+         VIEW 1: PROGRESS DASHBOARD
+         ===================================== -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero-card">
+        <h2>Boost Your Accountancy Score Daily</h2>
+        <p>Practice high-yield MCQs, numericals, assertion-reason, and case-based questions with clear step-by-step Working Notes and a 10-minute timer.</p>
+        <button class="btn btn-white" type="button" onclick="app.startQuiz('full_mix')">
+          Start Full Syllabus Mix Test
+        </button>
+      </div>
+
+      <!-- Progress Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Daily Streak</div>
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-sub">Days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-value" id="stat-accuracy">0%</div>
+          <div class="stat-sub">Overall</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tests Taken</div>
+          <div class="stat-value" id="stat-tests">0</div>
+          <div class="stat-sub">Completed</div>
+        </div>
+      </div>
+
+      <!-- Mistakes-Only Revision Mode -->
+      <div class="mistakes-banner">
+        <div class="mistakes-info">
+          <div class="mistakes-title-row">
+            <h3>Mistakes Revision Mode</h3>
+            <span class="badge badge-danger" id="mistakes-badge">0 Pending</span>
+          </div>
+          <p>Wrong or skipped questions are saved automatically. Answer them correctly here to clear them from your list.</p>
+        </div>
+        <button id="btn-start-mistakes" class="btn btn-danger" type="button" onclick="app.startQuiz('mistakes')" disabled>
+          Revise Mistakes
+        </button>
+      </div>
+
+      <!-- Topic Selection -->
+      <h2 class="section-title">Choose a Practice Topic</h2>
+      <div class="topics-grid" id="topics-grid"></div>
+
+      <div style="text-align: center; margin-top: 28px;">
+        <button class="btn btn-secondary btn-sm" type="button" onclick="app.confirmResetProgress()">
+          Reset Saved Progress
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================
+         VIEW 2: QUIZ VIEW
+         ===================================== -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-header">
+        <div class="quiz-header-top">
+          <div class="quiz-title" id="quiz-topic-title">Full Syllabus Mix</div>
+          <div class="timer-pill" id="quiz-timer">10:00</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="question-meta">
+          <span class="badge badge-primary" id="q-number-badge">Q1 of 6</span>
+          <span class="badge badge-warning" id="q-topic-badge">Partnership &amp; Goodwill</span>
+        </div>
+
+        <div id="q-case-box" class="case-study-box" style="display: none;">
+          <strong>Case Study</strong>
+          <div id="q-case-text"></div>
+        </div>
+
+        <div id="q-text" class="question-text">Question loads here...</div>
+
+        <div id="options-container" class="options-list"></div>
+
+        <div class="quiz-nav">
+          <button id="btn-prev" class="btn btn-secondary" type="button" onclick="app.prevQuestion()">
+            Previous
+          </button>
+          <div class="quiz-nav-right">
+            <button id="btn-next" class="btn btn-primary" type="button" onclick="app.nextQuestion()">
+              Next
+            </button>
+            <button id="btn-submit" class="btn btn-success" type="button" onclick="app.confirmSubmitQuiz()">
+              Submit Test
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         VIEW 3: RESULTS & WORKING NOTES VIEW
+         ===================================== -->
+    <section id="view-results" class="view">
+      <div class="card result-hero">
+        <div class="result-score-circle">
+          <span class="big" id="res-score">0/0</span>
+          <span class="small" id="res-percent">0%</span>
+        </div>
+        <h2 id="res-heading">Test Completed!</h2>
+        <p id="res-message">Review the step-by-step Working Notes below to strengthen your concepts.</p>
+
+        <div class="result-stats-row">
+          <div class="result-mini-stat">
+            <div class="label">Correct</div>
+            <div class="val" id="res-correct" style="color: var(--success);">0</div>
+          </div>
+          <div class="result-mini-stat">
+            <div class="label">Wrong / Skipped</div>
+            <div class="val" id="res-wrong" style="color: var(--danger);">0</div>
+          </div>
+          <div class="result-mini-stat">
+            <div class="label">Time Taken</div>
+            <div class="val" id="res-time">0:00</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button class="btn btn-primary" type="button" onclick="app.goHome()">Back to Dashboard</button>
+          <button class="btn btn-secondary" type="button" onclick="app.retakeCurrentQuiz()">Retake Test</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Detailed Breakdown &amp; Working Notes</h2>
+      <div id="results-breakdown"></div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal Dialog -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title">Confirm Action</h3>
+      <p id="modal-message">Are you sure?</p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-secondary btn-sm" type="button" onclick="app.closeModal()">Cancel</button>
+        <button id="modal-confirm" class="btn btn-primary btn-sm" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================
+      // TOPIC DEFINITIONS
+      // =========================================
+      const TOPICS = [
+        {
+          id: 'full_mix',
+          badge: 'Recommended',
+          title: 'Full Syllabus Mix',
+          desc: 'A balanced mix of Partnership, Cash Flow, Ratios, Assertion-Reason & Case-Based MCQs.',
+          countLabel: '6 Questions · 10 Min'
+        },
+        {
+          id: 'partnership',
+          badge: 'Core Unit',
+          title: 'Partnership & Goodwill',
+          desc: 'Goodwill valuation (Average/Super Profit), Sacrificing & Gaining Ratio, and Admission adjustments.',
+          countLabel: '5 Questions · 10 Min'
+        },
+        {
+          id: 'cashflow_ratios',
+          badge: 'Analysis',
+          title: 'Cash Flow & Ratios',
+          desc: 'Operating Activities adjustments, Current Ratio, Quick Ratio, and Debt-Equity Ratio.',
+          countLabel: '5 Questions · 10 Min'
+        },
+        {
+          id: 'cuet_special',
+          badge: 'CUET Format',
+          title: 'CUET: Assertion-Reason & Case-Based',
+          desc: 'Logical Assertion-Reason (A/R) questions and linked case study MCQs with clear explanations.',
+          countLabel: '4 Questions · 10 Min'
+        }
+      ];
+
+      // =========================================
+      // QUESTION BANK (CLASS 12 CBSE / CUET)
+      // =========================================
+      const QUESTION_BANK = [
+        // Partnership & Goodwill
+        {
+          id: 1,
+          topic: 'partnership',
+          topicLabel: 'Partnership & Goodwill',
+          question: 'A firm earns average profits of ₹90,000. The normal rate of return is 10% and capital employed is ₹6,00,000.\n\nCalculate the value of Goodwill at 3 years\' purchase of Super Profit.',
+          options: ['₹60,000', '₹90,000', '₹1,20,000', '₹1,80,000'],
+          correct: 1,
+          workingNote: 'Step 1: Normal Profit = Capital Employed × Normal Rate of Return\nNormal Profit = ₹6,00,000 × 10% = ₹60,000\n\nStep 2: Super Profit = Average Profit − Normal Profit\nSuper Profit = ₹90,000 − ₹60,000 = ₹30,000\n\nStep 3: Goodwill = Super Profit × Number of Years\' Purchase\nGoodwill = ₹30,000 × 3 = ₹90,000'
+        },
+        {
+          id: 2,
+          topic: 'partnership',
+          topicLabel: 'Partnership & Goodwill',
+          question: 'A and B are partners sharing profits in the ratio of 3 : 2. They admit C for 1/5th share in profits. C acquires his share equally from A and B.\n\nWhat is the Sacrificing Ratio of A and B?',
+          options: ['3 : 2', '1 : 1', '2 : 3', '4 : 1'],
+          correct: 1,
+          workingNote: 'C acquires his 1/5th share equally from A and B.\n\nSacrifice by A = 1/2 × 1/5 = 1/10\nSacrifice by B = 1/2 × 1/5 = 1/10\n\nTherefore, Sacrificing Ratio of A : B = 1/10 : 1/10 = 1 : 1.'
+        },
+        {
+          id: 3,
+          topic: 'partnership',
+          topicLabel: 'Partnership & Goodwill',
+          question: 'X, Y, and Z share profits in the ratio of 5 : 3 : 2. They decide to share future profits equally (1 : 1 : 1).\n\nWhich partner gains, and by what fraction?',
+          options: ['X gains 5/30', 'Y gains 1/30', 'Z gains 4/30', 'Both Y and Z gain 2/30 each'],
+          correct: 2,
+          workingNote: 'Formula: Sacrifice / (Gain) = Old Share − New Share\n(A negative result indicates a Gain.)\n\nX = 5/10 − 1/3 = (15 − 10) / 30 = +5/30 (Sacrifice)\nY = 3/10 − 1/3 = (9 − 10) / 30 = −1/30 (Gain)\nZ = 2/10 − 1/3 = (6 − 10) / 30 = −4/30 (Gain)\n\nAmong the given options, Z gains 4/30 is completely correct.'
+        },
+        {
+          id: 4,
+          topic: 'partnership',
+          topicLabel: 'Partnership & Goodwill',
+          question: 'In the absence of a Partnership Deed, what rate of interest is allowed on a partner\'s loan to the firm?',
+          options: ['6% per annum', '10% per annum', '12% per annum', 'No interest is allowed'],
+          correct: 0,
+          workingNote: 'According to the Indian Partnership Act, 1932:\nIn the absence of a Partnership Deed, a partner is entitled to Interest on Loan at 6% per annum. It is a charge against profits and must be paid even if the firm suffers a loss.'
+        },
+        {
+          id: 5,
+          topic: 'partnership',
+          topicLabel: 'Partnership & Goodwill',
+          question: 'Average profit of a firm is ₹1,20,000, which includes an abnormal gain of ₹20,000.\n\nIf Goodwill is valued at 2 years\' purchase of normal average profit, what is the value of Goodwill?',
+          options: ['₹2,40,000', '₹2,80,000', '₹2,00,000', '₹2,20,000'],
+          correct: 2,
+          workingNote: 'Step 1: Deduct abnormal gain from average profit.\nNormal Average Profit = ₹1,20,000 − ₹20,000 = ₹1,00,000\n\nStep 2: Calculate Goodwill.\nGoodwill = Normal Average Profit × 2 = ₹1,00,000 × 2 = ₹2,00,000'
+        },
+
+        // Cash Flow & Ratios
+        {
+          id: 6,
+          topic: 'cashflow_ratios',
+          topicLabel: 'Cash Flow & Ratios',
+          question: 'A company has Current Assets of ₹4,00,000 and Current Liabilities of ₹2,00,000. It pays off Creditors worth ₹50,000 in cash.\n\nWhat will be the new Current Ratio?',
+          options: ['2 : 1', '2.33 : 1', '1.75 : 1', '2.5 : 1'],
+          correct: 1,
+          workingNote: 'Step 1: Adjust Current Assets (Cash decreases by ₹50,000)\nNew Current Assets = ₹4,00,000 − ₹50,000 = ₹3,50,000\n\nStep 2: Adjust Current Liabilities (Creditors decrease by ₹50,000)\nNew Current Liabilities = ₹2,00,000 − ₹50,000 = ₹1,50,000\n\nStep 3: New Current Ratio = 3,50,000 / 1,50,000 = 2.33 : 1'
+        },
+        {
+          id: 7,
+          topic: 'cashflow_ratios',
+          topicLabel: 'Cash Flow & Ratios',
+          question: 'While preparing a Cash Flow Statement (Indirect Method), how is "Decrease in Trade Receivables" treated under Operating Activities?',
+          options: [
+            'Added to Operating Profit before Working Capital Changes',
+            'Subtracted from Operating Profit before Working Capital Changes',
+            'Shown under Investing Activities',
+            'Ignored as a non-cash item'
+          ],
+          correct: 0,
+          workingNote: 'Rule for Working Capital Changes:\n• Decrease in Current Asset = Cash Inflow → ADD (+)\n• Increase in Current Asset = Cash Outflow → SUBTRACT (−)\n\nA decrease in Trade Receivables means customers paid cash, so it is ADDED to Operating Profit before Working Capital Changes.'
+        },
+        {
+          id: 8,
+          topic: 'cashflow_ratios',
+          topicLabel: 'Cash Flow & Ratios',
+          question: 'A company\'s Net Profit before Tax is ₹2,50,000. Depreciation charged during the year is ₹40,000 and Gain on Sale of Machinery is ₹15,000.\n\nWhat is the Operating Profit before Working Capital Changes?',
+          options: ['₹2,90,000', '₹2,75,000', '₹2,25,000', '₹3,05,000'],
+          correct: 1,
+          workingNote: 'Start with Net Profit before Tax: ₹2,50,000\n(+) Depreciation (Non-cash expense): ₹40,000\n(−) Gain on Sale of Machinery (Non-operating income): ₹15,000\n\nOperating Profit before Working Capital Changes\n= ₹2,50,000 + ₹40,000 − ₹15,000 = ₹2,75,000'
+        },
+        {
+          id: 9,
+          topic: 'cashflow_ratios',
+          topicLabel: 'Cash Flow & Ratios',
+          question: 'Current Assets = ₹5,00,000, Inventory = ₹1,20,000, Prepaid Expenses = ₹30,000, Current Liabilities = ₹2,50,000.\n\nCalculate the Quick (Liquid) Ratio.',
+          options: ['2.0 : 1', '1.4 : 1', '1.52 : 1', '1.6 : 1'],
+          correct: 1,
+          workingNote: 'Step 1: Liquid Assets = Current Assets − Inventory − Prepaid Expenses\nLiquid Assets = ₹5,00,000 − ₹1,20,000 − ₹30,000 = ₹3,50,000\n\nStep 2: Quick Ratio = Liquid Assets / Current Liabilities\nQuick Ratio = ₹3,50,000 / ₹2,50,000 = 1.4 : 1'
+        },
+        {
+          id: 10,
+          topic: 'cashflow_ratios',
+          topicLabel: 'Cash Flow & Ratios',
+          question: 'Debt-Equity Ratio belongs to which category of Financial Ratios?',
+          options: ['Liquidity Ratio', 'Solvency Ratio', 'Activity (Turnover) Ratio', 'Profitability Ratio'],
+          correct: 1,
+          workingNote: 'Debt-Equity Ratio (Long-term Debt / Shareholders\' Funds) measures the long-term financial soundness and debt-repaying capacity of a firm. Therefore, it is classified as a Solvency Ratio.'
+        },
+
+        // CUET: Assertion-Reason & Case-Based
+        {
+          id: 11,
+          topic: 'cuet_special',
+          topicLabel: 'CUET: Assertion-Reason',
+          question: 'Assertion (A): Partner\'s Current Account always shows a Credit balance.\nReason (R): Under the Fixed Capital Method, the balance of the Capital Account generally remains unchanged.',
+          options: [
+            'Both A and R are true, and R is the correct explanation of A',
+            'Both A and R are true, but R is NOT the correct explanation of A',
+            'A is true, but R is false',
+            'A is false, but R is true'
+          ],
+          correct: 3,
+          workingNote: 'Assertion (A) is FALSE because a Partner\'s Current Account can show either a Credit balance or a Debit balance (for example, if drawings and share of loss exceed profits).\n\nReason (R) is TRUE because under the Fixed Capital Method, capital stays fixed unless additional capital is introduced or permanently withdrawn.'
+        },
+        {
+          id: 12,
+          topic: 'cuet_special',
+          topicLabel: 'CUET: Assertion-Reason',
+          question: 'Assertion (A): Maximum discount allowed on reissue of forfeited shares cannot exceed the amount forfeited on those shares.\nReason (R): Balance left in the Share Forfeiture Account after reissue is transferred to Capital Reserve.',
+          options: [
+            'Both A and R are true, and R is the correct explanation of A',
+            'Both A and R are true, but R is NOT the correct explanation of A',
+            'A is true, but R is false',
+            'A is false, but R is true'
+          ],
+          correct: 1,
+          workingNote: 'Both Assertion (A) and Reason (R) are TRUE statements.\n\nHowever, R is NOT the correct explanation of A. The discount on reissue is capped at the forfeited amount so that the company does not suffer a net loss on the original face value of the shares.'
+        },
+        {
+          id: 13,
+          topic: 'cuet_special',
+          topicLabel: 'CUET: Case-Based',
+          caseStudy: 'Riya and Kabir are partners sharing profits in the ratio of 3 : 2. They admit Mehak for 1/5th share. Mehak brings ₹1,00,000 as Capital and ₹40,000 as her share of Goodwill (Premium) in cash. On the date of admission, Stock was found overvalued by ₹10,000 and Building appreciated by ₹30,000.',
+          question: 'Based on the case study, how will Mehak\'s Goodwill of ₹40,000 be distributed between Riya and Kabir?',
+          options: [
+            'Riya ₹20,000; Kabir ₹20,000',
+            'Riya ₹24,000; Kabir ₹16,000',
+            'Riya ₹16,000; Kabir ₹24,000',
+            'Riya ₹30,000; Kabir ₹10,000'
+          ],
+          correct: 1,
+          workingNote: 'When only the new partner\'s share is given with no special sacrificing condition, the Old Ratio (3 : 2) is also the Sacrificing Ratio.\n\nRiya\'s Share = ₹40,000 × 3/5 = ₹24,000\nKabir\'s Share = ₹40,000 × 2/5 = ₹16,000'
+        },
+        {
+          id: 14,
+          topic: 'cuet_special',
+          topicLabel: 'CUET: Case-Based',
+          caseStudy: 'Riya and Kabir are partners sharing profits in the ratio of 3 : 2. They admit Mehak for 1/5th share. Mehak brings ₹1,00,000 as Capital and ₹40,000 as her share of Goodwill (Premium) in cash. On the date of admission, Stock was found overvalued by ₹10,000 and Building appreciated by ₹30,000.',
+          question: 'Based on the case study, what is the net Profit or Loss on the Revaluation Account?',
+          options: ['₹20,000 Profit', '₹20,000 Loss', '₹40,000 Profit', '₹10,000 Loss'],
+          correct: 0,
+          workingNote: 'Revaluation Account Summary:\n• Credit side: Appreciation in Building = +₹30,000\n• Debit side: Overvaluation of Stock (decrease in asset) = −₹10,000\n\nNet Revaluation Profit = ₹30,000 − ₹10,000 = ₹20,000 Profit\n(Shared between Riya ₹12,000 and Kabir ₹8,000)'
+        }
+      ];
+
+      // =========================================
+      // SAFE STORAGE HELPERS
+      // =========================================
+      const STORAGE_KEY = 'acc_daily_test_v2';
+
+      function loadStorage() {
+        const defaults = {
+          streak: 0,
+          lastTestDate: null,
+          totalAttempted: 0,
+          totalCorrect: 0,
+          testsTaken: 0,
+          mistakeIds: []
+        };
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          return {
+            streak: Number(parsed.streak) || 0,
+            lastTestDate: parsed.lastTestDate || null,
+            totalAttempted: Number(parsed.totalAttempted) || 0,
+            totalCorrect: Number(parsed.totalCorrect) || 0,
+            testsTaken: Number(parsed.testsTaken) || 0,
+            mistakeIds: Array.isArray(parsed.mistakeIds) ? parsed.mistakeIds : []
+          };
+        } catch (err) {
+          return defaults;
+        }
+      }
+
+      function saveStorage(data) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {
+          // Gracefully ignore if localStorage is blocked
+        }
+      }
+
+      function getTodayString() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function getYesterdayString() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function formatTime(totalSeconds) {
+        const safe = Math.max(0, totalSeconds);
+        const mins = Math.floor(safe / 60);
+        const secs = safe % 60;
+        return mins + ':' + String(secs).padStart(2, '0');
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      // =========================================
+      // APP CONTROLLER
+      // =========================================
+      const QUIZ_DURATION_SECONDS = 600; // 10 minutes
+      const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+      const app = {
+        stats: loadStorage(),
+        currentTopicId: 'full_mix',
+        quizQuestions: [],
+        userAnswers: {},
+        currentIndex: 0,
+        secondsLeft: QUIZ_DURATION_SECONDS,
+        timerId: null,
+        modalAction: null,
+
+        init() {
+          this.renderTopics();
+          this.updateDashboardStats();
+          this.showView('dashboard');
+        },
+
+        showView(viewName) {
+          document.querySelectorAll('.view').forEach(function (el) {
+            el.classList.remove('active');
+          });
+          const target = document.getElementById('view-' + viewName);
+          if (target) {
+            target.classList.add('active');
+          }
+          const homeBtn = document.getElementById('btn-home-top');
+          if (homeBtn) {
+            homeBtn.style.display = viewName === 'dashboard' ? 'none' : 'inline-flex';
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        renderTopics() {
+          const grid = document.getElementById('topics-grid');
+          if (!grid) return;
+          grid.innerHTML = '';
+
+          TOPICS.forEach(function (topic) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'topic-card';
+            btn.onclick = function () {
+              app.startQuiz(topic.id);
+            };
+            btn.innerHTML =
+              '<div>' +
+                '<span class="topic-badge">' + topic.badge + '</span>' +
+                '<h3>' + topic.title + '</h3>' +
+                '<p>' + topic.desc + '</p>' +
+              '</div>' +
+              '<div class="topic-footer">' +
+                '<span>' + topic.countLabel + '</span>' +
+                '<span>Start &rarr;</span>' +
+              '</div>';
+            grid.appendChild(btn);
+          });
+        },
+
+        updateDashboardStats() {
+          const streakEl = document.getElementById('stat-streak');
+          const accuracyEl = document.getElementById('stat-accuracy');
+          const testsEl = document.getElementById('stat-tests');
+          const mistakesBadge = document.getElementById('mistakes-badge');
+          const mistakesBtn = document.getElementById('btn-start-mistakes');
+
+          const accuracy = this.stats.totalAttempted > 0
+            ? Math.round((this.stats.totalCorrect / this.stats.totalAttempted) * 100)
+            : 0;
+
+          if (streakEl) streakEl.textContent = String(this.stats.streak);
+          if (accuracyEl) accuracyEl.textContent = accuracy + '%';
+          if (testsEl) testsEl.textContent = String(this.stats.testsTaken);
+
+          const pendingCount = this.stats.mistakeIds.length;
+          if (mistakesBadge) {
+            mistakesBadge.textContent = pendingCount + ' Pending';
+            mistakesBadge.className = pendingCount > 0 ? 'badge badge-danger' : 'badge badge-success';
+          }
+          if (mistakesBtn) {
+            mistakesBtn.disabled = pendingCount === 0;
+          }
+        },
+
+        startQuiz(topicId) {
+          this.stopTimer();
+          this.currentTopicId = topicId;
+          this.userAnswers = {};
+          this.currentIndex = 0;
+          this.secondsLeft = QUIZ_DURATION_SECONDS;
+
+          const titleEl = document.getElementById('quiz-topic-title');
+
+          if (topicId === 'full_mix') {
+            this.quizQuestions = shuffleArray(QUESTION_BANK).slice(0, 6);
+            if (titleEl) titleEl.textContent = 'Full Syllabus Mix';
+          } else if (topicId === 'mistakes') {
+            const list = QUESTION_BANK.filter(function (q) {
+              return app.stats.mistakeIds.indexOf(q.id) !== -1;
+            });
+            if (list.length === 0) return;
+            this.quizQuestions = shuffleArray(list);
+            if (titleEl) titleEl.textContent = 'Mistakes Revision Mode';
+          } else {
+            const topicObj = TOPICS.find(function (t) { return t.id === topicId; });
+            this.quizQuestions = QUESTION_BANK.filter(function (q) {
+              return q.topic === topicId;
+            });
+            if (titleEl) titleEl.textContent = topicObj ? topicObj.title : 'Practice Test';
+          }
+
+          this.renderQuestion();
+          this.startTimer();
+          this.showView('quiz');
+        },
+
+        retakeCurrentQuiz() {
+          if (this.currentTopicId === 'mistakes' && this.stats.mistakeIds.length === 0) {
+            this.goHome();
+            return;
+          }
+          this.startQuiz(this.currentTopicId);
+        },
+
+        renderQuestion() {
+          const total = this.quizQuestions.length;
+          const q = this.quizQuestions[this.currentIndex];
+          if (!q) return;
+
+          document.getElementById('q-number-badge').textContent = 'Q' + (this.currentIndex + 1) + ' of ' + total;
+          document.getElementById('q-topic-badge').textContent = q.topicLabel;
+
+          const progressPct = Math.round(((this.currentIndex + 1) / total) * 100);
+          document.getElementById('quiz-progress-bar').style.width = progressPct + '%';
+
+          const caseBox = document.getElementById('q-case-box');
+          const caseText = document.getElementById('q-case-text');
+          if (q.caseStudy) {
+            caseBox.style.display = 'block';
+            caseText.textContent = q.caseStudy;
+          } else {
+            caseBox.style.display = 'none';
+            caseText.textContent = '';
+          }
+
+          document.getElementById('q-text').textContent = q.question;
+
+          const optionsContainer = document.getElementById('options-container');
+          optionsContainer.innerHTML = '';
+
+          const selectedIdx = this.userAnswers[this.currentIndex];
+
+          q.options.forEach(function (optText, idx) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-btn' + (selectedIdx === idx ? ' selected' : '');
+            btn.onclick = function () {
+              app.selectOption(idx);
+            };
+            btn.innerHTML =
+              '<span class="option-letter">' + OPTION_LETTERS[idx] + '</span>' +
+              '<span>' + optText + '</span>';
+            optionsContainer.appendChild(btn);
+          });
+
+          const prevBtn = document.getElementById('btn-prev');
+          const nextBtn = document.getElementById('btn-next');
+          prevBtn.disabled = this.currentIndex === 0;
+          nextBtn.style.display = this.currentIndex === total - 1 ? 'none' : 'inline-flex';
+        },
+
+        selectOption(optionIdx) {
+          this.userAnswers[this.currentIndex] = optionIdx;
+          this.renderQuestion();
+        },
+
+        prevQuestion() {
+          if (this.currentIndex > 0) {
+            this.currentIndex--;
+            this.renderQuestion();
+          }
+        },
+
+        nextQuestion() {
+          if (this.currentIndex < this.quizQuestions.length - 1) {
+            this.currentIndex++;
+            this.renderQuestion();
+          }
+        },
+
+        startTimer() {
+          this.updateTimerDisplay();
+          this.timerId = window.setInterval(function () {
+            app.secondsLeft--;
+            app.updateTimerDisplay();
+            if (app.secondsLeft <= 0) {
+              app.submitQuiz();
+            }
+          }, 1000);
+        },
+
+        stopTimer() {
+          if (this.timerId !== null) {
+            window.clearInterval(this.timerId);
+            this.timerId = null;
+          }
+        },
+
+        updateTimerDisplay() {
+          const timerEl = document.getElementById('quiz-timer');
+          if (!timerEl) return;
+          timerEl.textContent = formatTime(this.secondsLeft);
+          if (this.secondsLeft <= 60) {
+            timerEl.classList.add('low');
+          } else {
+            timerEl.classList.remove('low');
+          }
+        },
+
+        confirmSubmitQuiz() {
+          const answeredCount = Object.keys(this.userAnswers).length;
+          const total = this.quizQuestions.length;
+          const unanswered = total - answeredCount;
+          const msg = unanswered > 0
+            ? 'You have ' + unanswered + ' unanswered question(s). Do you want to submit the test now?'
+            : 'Are you ready to submit your test and view Working Notes?';
+
+          this.openModal('Submit Test', msg, 'Submit Now', function () {
+            app.submitQuiz();
+          });
+        },
+
+        submitQuiz() {
+          this.stopTimer();
+
+          const total = this.quizQuestions.length;
+          let correctCount = 0;
+          const timeTaken = QUIZ_DURATION_SECONDS - Math.max(0, this.secondsLeft);
+
+          this.quizQuestions.forEach(function (q, idx) {
+            const ans = app.userAnswers[idx];
+            if (ans === q.correct) {
+              correctCount++;
+              // If answered correctly during Mistakes Revision Mode, remove from pending list
+              if (app.currentTopicId === 'mistakes') {
+                app.stats.mistakeIds = app.stats.mistakeIds.filter(function (id) {
+                  return id !== q.id;
+                });
+              }
+            } else {
+              // Save wrong or skipped question ID
+              if (app.stats.mistakeIds.indexOf(q.id) === -1) {
+                app.stats.mistakeIds.push(q.id);
+              }
+            }
+          });
+
+          // Update streak
+          const today = getTodayString();
+          const yesterday = getYesterdayString();
+          if (this.stats.lastTestDate === yesterday) {
+            this.stats.streak += 1;
+          } else if (this.stats.lastTestDate !== today) {
+            this.stats.streak = 1;
+          }
+          this.stats.lastTestDate = today;
+
+          // Update cumulative stats
+          this.stats.testsTaken += 1;
+          this.stats.totalAttempted += total;
+          this.stats.totalCorrect += correctCount;
+          saveStorage(this.stats);
+
+          this.renderResults(correctCount, total, timeTaken);
+          this.updateDashboardStats();
+          this.showView('results');
+        },
+
+        renderResults(correctCount, total, timeTaken) {
+          const wrongCount = total - correctCount;
+          const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+          document.getElementById('res-score').textContent = correctCount + '/' + total;
+          document.getElementById('res-percent').textContent = pct + '%';
+          document.getElementById('res-correct').textContent = String(correctCount);
+          document.getElementById('res-wrong').textContent = String(wrongCount);
+          document.getElementById('res-time').textContent = formatTime(timeTaken);
+
+          const headingEl = document.getElementById('res-heading');
+          if (pct >= 80) {
+            headingEl.textContent = 'Excellent Work!';
+          } else if (pct >= 50) {
+            headingEl.textContent = 'Good Effort! Keep Practicing';
+          } else {
+            headingEl.textContent = 'Review the Working Notes Carefully';
+          }
+
+          const breakdown = document.getElementById('results-breakdown');
+          breakdown.innerHTML = '';
+
+          this.quizQuestions.forEach(function (q, idx) {
+            const userIdx = app.userAnswers[idx];
+            const isCorrect = userIdx === q.correct;
+            const userText = userIdx !== undefined
+              ? OPTION_LETTERS[userIdx] + '. ' + q.options[userIdx]
+              : 'Skipped (Not Answered)';
+            const correctText = OPTION_LETTERS[q.correct] + '. ' + q.options[q.correct];
+
+            const card = document.createElement('div');
+            card.className = 'review-card ' + (isCorrect ? 'is-correct' : 'is-wrong');
+            card.innerHTML =
+              '<div class="review-header">' +
+                '<span class="badge badge-primary">Q' + (idx + 1) + ' · ' + q.topicLabel + '</span>' +
+                '<span class="badge ' + (isCorrect ? 'badge-success' : 'badge-danger') + '">' +
+                  (isCorrect ? 'Correct' : 'Incorrect / Skipped') +
+                '</span>' +
+              '</div>' +
+              '<div class="review-q-text">' + q.question + '</div>' +
+              '<div class="answer-summary">' +
+                '<div class="answer-box ' + (isCorrect ? 'correct' : 'wrong') + '">' +
+                  '<span class="label">Your Answer</span>' +
+                  userText +
+                '</div>' +
+                '<div class="answer-box correct">' +
+                  '<span class="label">Correct Answer</span>' +
+                  correctText +
+                '</div>' +
+              '</div>' +
+              '<div class="working-note-box">' +
+                '<strong>Step-by-Step Working Note</strong>' +
+                q.workingNote +
+              '</div>';
+            breakdown.appendChild(card);
+          });
+        },
+
+        confirmGoHome() {
+          const isQuizActive = document.getElementById('view-quiz').classList.contains('active');
+          if (isQuizActive) {
+            this.openModal(
+              'Leave Current Test?',
+              'Your current test progress will be lost if you return to the dashboard.',
+              'Leave Test',
+              function () {
+                app.goHome();
+              }
+            );
+          } else {
+            this.goHome();
+          }
+        },
+
+        goHome() {
+          this.stopTimer();
+          this.updateDashboardStats();
+          this.showView('dashboard');
+        },
+
+        confirmResetProgress() {
+          this.openModal(
+            'Reset All Progress?',
+            'This will clear your Daily Streak, Accuracy, Tests Taken, and saved Mistakes list.',
+            'Reset',
+            function () {
+              app.stats = {
+                streak: 0,
+                lastTestDate: null,
+                totalAttempted: 0,
+                totalCorrect: 0,
+                testsTaken: 0,
+                mistakeIds: []
+              };
+              saveStorage(app.stats);
+              app.updateDashboardStats();
+            }
+          );
+        },
+
+        openModal(title, message, confirmLabel, onConfirm) {
+          document.getElementById('modal-title').textContent = title;
+          document.getElementById('modal-message').textContent = message;
+          const confirmBtn = document.getElementById('modal-confirm');
+          confirmBtn.textContent = confirmLabel || 'Confirm';
+          this.modalAction = onConfirm;
+          confirmBtn.onclick = function () {
+            const action = app.modalAction;
+            app.closeModal();
+            if (typeof action === 'function') action();
+          };
+          document.getElementById('modal-backdrop').classList.add('open');
+        },
+
+        closeModal() {
+          document.getElementById('modal-backdrop').classList.remove('open');
+          this.modalAction = null;
+        }
+      };
+
+      // Expose globally for button handlers and initialize
+      window.app = app;
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { app.init(); });
+      } else {
+        app.init();
+      }
+    })();
+  </script>
+</body>
+</html>
+```
